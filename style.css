@@ -5,3 +5,8 @@
 
 body{margin:0}header h1{font-size:1.65rem}h3{font-size:1.05rem;margin-top:1rem}#entry label{margin-top:.45rem}#entry input:not([type=checkbox]),#entry select{min-height:49px}#save{min-height:54px}#status:not(:empty){background:#e6f3ec;padding:.5em .6em;border-radius:8px}#status:empty{margin:0}#shop-box[open] label{margin-top:.6rem}#shop-box summary,#store-info{color:var(--dark)}.entry-history{border-top:1px solid #cfdfd8}.entry-history summary{overflow-wrap:anywhere}.line-item+.line-item{border-top:1px solid #cfdfd8;margin-top:.7rem;padding-top:.5rem}.number{display:block}#groups:empty{display:none}input[type=month]{max-width:100%}
 #historymsg:empty{display:none}.delete-confirm{background:#fff1eb;border:1px solid #be775c;border-radius:8px;padding:.6rem;margin-top:.55rem}.danger{color:#872d1f;border-color:#872d1f}.entry-history .buttons{margin:.3rem 0}details p{overflow-wrap:anywhere}input[type=month]{min-inline-size:0;-webkit-appearance:none}
+
+.app-version{font-size:.68em;font-weight:600;white-space:nowrap}
+.csv-export{border-top:1px solid #cfdfd8;border-bottom:1px solid #cfdfd8;margin-top:1rem;padding:.45rem 0 .7rem}
+.csv-export h3{margin-top:.55rem}.csv-export .buttons button{flex:1 1 230px;min-height:52px}
+.csv-note{font-size:.88rem}#csvmsg:empty{display:none}#csvmsg:not(:empty){padding:.45em .65em;background:#e6f3ec;border-radius:8px}

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'none'; worker-src 'none'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>やさしい家計簿</title>
-<link rel="stylesheet" href="./style.css">
+<title>やさしい家計簿 Ver.1.1</title>
+<link rel="stylesheet" href="./style.css?v=1.1">
 </head>
 <body>
-<header><small>スマホ講座・キャッシュレス編</small><h1>やさしい家計簿</h1><p>買ったものと金額を記録して、使い道を確かめましょう。</p></header>
+<header><small>スマホ講座・キャッシュレス編</small><h1>やさしい家計簿 <span class="app-version">Ver.1.1</span></h1><p>買ったものと金額を記録して、使い道を確かめましょう。</p></header>
 <main>
 <section aria-labelledby="entry-title">
 <h2 id="entry-title" tabindex="-1">支出を入力</h2>
@@ -26,6 +26,13 @@
 <label>表示する月<input type="month" id="month"></label>
 <p>表示月の合計 <output class="number" id="monthly" aria-live="polite"></output></p>
 <ul id="groups"></ul>
+<div class="csv-export" aria-labelledby="csv-title">
+<h3 id="csv-title">Excel用のCSVを保存</h3>
+<p>上の「表示する月」の分だけ、または全期間を保存できます。</p>
+<div class="buttons"><button id="csv-month" type="button">表示中の月をCSVで保存</button><button id="csv-all" type="button">全期間をCSVで保存</button></div>
+<p id="csvmsg" role="status" aria-live="polite"></p>
+<p class="csv-note">家計簿に戻すときは、下の「保存とバックアップ」で作るJSONの控えを使います。</p>
+</div>
 <h3>支出の明細</h3><p id="historymsg" role="status"></p><div id="history"></div>
 </section>
 <section aria-labelledby="store-info">
@@ -36,6 +43,6 @@
 <input hidden id="backupfile" type="file" accept=".json,application/json"><p id="backupmsg" role="status"></p></details>
 </section>
 </main>
-<script type="module" src="./app.js"></script>
+<script type="module" src="./app.js?v=1.1"></script>
 </body>
 </html>

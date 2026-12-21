@@ -1,4 +1,5 @@
 import {cats,normalize,dateOK,sum,valid} from './ledger.js';
+import {createCsv,isMonth} from './csv.js';
 const $=id=>document.getElementById(id);
 const storageKey='smartphone-class-ledger-v1';
 const noShop='（店名なし）';
@@ -167,3 +168,31 @@ $('backupfile').onchange=async e=>{
   msg.textContent=added+'件を追加しました。重複は追加していません。';
  }catch{msg.textContent='この家計簿の控えとして読み込めませんでした。';}
 };
+
+// CSV export reads only; refresh from this origin's saved ledger without writing or changing the form.
+function exportCsv(scope){
+ const info=$('csvmsg');
+ const rawMonth=$('month').value;
+ const month=scope==='all'?null:(rawMonth||localDay().slice(0,7));
+ if(month!==null&&!isMonth(month)){info.textContent='「表示する月」を年と月で選んでください。例：2027-03';return;}
+ let url=null;
+ try{
+  const saved=JSON.parse(localStorage.getItem(storageKey)??'[]');
+  const file=createCsv(saved,month);
+  if(!file){
+   info.textContent=scope==='all'?'まだ登録された明細がありません。':month.replace('-','年')+'月の明細がありません。';
+   return;
+  }
+  const a=el('a');url=URL.createObjectURL(new Blob([file.content],{type:'text/csv;charset=utf-8'}));
+  a.href=url;a.download=file.filename;a.hidden=true;document.body.append(a);
+  try{a.click();}finally{a.remove();}
+  info.textContent=file.count+'件のCSVを用意しました。ダウンロード先をご確認ください。';
+ }catch{
+  info.textContent='CSVを作れませんでした。保存済みの明細を開き直してご確認ください。';
+ }finally{
+  if(url)setTimeout(()=>URL.revokeObjectURL(url),30000);
+ }
+}
+$('csv-month').onclick=()=>exportCsv('month');
+$('csv-all').onclick=()=>exportCsv('all');
+$('month').addEventListener('input',()=>{$('csvmsg').textContent='';});
